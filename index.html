@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gurneet Kaur — IT & Cybersecurity Graduate</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0B1628;
+    --bg2:       #101e36;
+    --bg3:       #152240;
+    --card:      #0f1e38;
+    --border:    #1e3255;
+    --teal:      #00C2A8;
+    --teal-dim:  #00997f;
+    --teal-glow: rgba(0,194,168,0.15);
+    --white:     #F8F9FB;
+    --muted:     #8898b0;
+    --tag-bg:    rgba(0,194,168,0.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    background: rgba(11,22,40,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.1rem; color: var(--teal);
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0 8%;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; width: 100%;
+    padding-top: 64px;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem; color: var(--teal);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.2rem;
+  }
+  .hero-name span { color: var(--teal); }
+  .hero-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.05rem; color: var(--muted);
+    margin-bottom: 2rem;
+    min-height: 1.6rem;
+  }
+  .hero-role .cursor {
+    display: inline-block; width: 2px; height: 1.1em;
+    background: var(--teal); margin-left: 2px;
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero-desc {
+    color: var(--muted); font-size: 1rem;
+    max-width: 480px; margin-bottom: 2.4rem; line-height: 1.75;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; cursor: pointer;
+    border: none; transition: all 0.2s;
+  }
+  .btn-primary { background: var(--teal); color: var(--bg); }
+  .btn-primary:hover { background: #00d9bc; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
+
+  /* Hero visual — terminal card */
+  .terminal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+  }
+  .terminal-bar {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 1.2rem;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+  .terminal-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem; color: var(--muted);
+    margin-left: auto; margin-right: auto;
+  }
+  .terminal-body { padding: 1.5rem; }
+  .t-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem; line-height: 2;
+  }
+  .t-prompt { color: var(--teal); }
+  .t-cmd { color: var(--white); }
+  .t-out { color: var(--muted); }
+  .t-val { color: #7dd3fc; }
+  .t-str { color: #86efac; }
+  .t-key { color: #f9a8d4; }
+
+  /* hero background decoration */
+  .hero-bg-circle {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none;
+  }
+  .hbc1 {
+    width: 500px; height: 500px;
+    background: rgba(0,194,168,0.06);
+    top: 10%; right: -100px;
+  }
+  .hbc2 {
+    width: 300px; height: 300px;
+    background: rgba(0,194,168,0.04);
+    bottom: 10%; left: -50px;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 8%; }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem; color: var(--teal);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+  .section-title span { color: var(--teal); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: var(--teal); }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem; font-weight: 700; color: var(--teal);
+    line-height: 1;
+  }
+  .stat-desc { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; }
+
+  .roadmap {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .roadmap-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--teal); margin-bottom: 1rem;
+  }
+  .roadmap-steps {
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .roadmap-step {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.82rem; color: var(--muted);
+  }
+  .step-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal); flex-shrink: 0;
+  }
+  .step-arrow { color: var(--border); font-size: 0.7rem; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.6rem;
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: var(--teal); opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .skill-card:hover { border-color: var(--teal-dim); transform: translateY(-3px); }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+  .skill-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    background: var(--tag-bg);
+    color: var(--teal);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid rgba(0,194,168,0.2);
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg2); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: all 0.25s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { border-color: var(--teal-dim); transform: translateY(-3px); }
+  .project-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; margin-bottom: 1rem;
+  }
+  .project-icon { font-size: 1.8rem; }
+  .project-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--teal);
+    background: var(--tag-bg);
+    border: 1px solid rgba(0,194,168,0.2);
+    padding: 0.2rem 0.6rem; border-radius: 4px;
+  }
+  .project-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.05rem;
+    margin-bottom: 0.6rem; line-height: 1.3;
+  }
+  .project-desc {
+    color: var(--muted); font-size: 0.88rem;
+    line-height: 1.7; margin-bottom: 1.2rem; flex: 1;
+  }
+  .project-outcomes {
+    list-style: none; margin-bottom: 1.2rem;
+  }
+  .project-outcomes li {
+    font-size: 0.82rem; color: var(--muted);
+    padding: 0.2rem 0; padding-left: 1rem;
+    position: relative;
+  }
+  .project-outcomes li::before {
+    content: '›'; position: absolute; left: 0;
+    color: var(--teal);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+  .exp-container { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.2s;
+  }
+  .exp-card:hover { border-color: var(--teal-dim); }
+  .exp-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; margin-bottom: 1rem;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+  .exp-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.05rem;
+  }
+  .exp-org { color: var(--teal); font-size: 0.88rem; font-weight: 500; }
+  .exp-dates {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem; color: var(--muted);
+    background: var(--bg3); padding: 0.3rem 0.75rem;
+    border-radius: 4px; border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .exp-points { list-style: none; }
+  .exp-points li {
+    font-size: 0.88rem; color: var(--muted);
+    padding: 0.25rem 0; padding-left: 1.2rem;
+    position: relative; line-height: 1.6;
+  }
+  .exp-points li::before {
+    content: '›'; position: absolute; left: 0;
+    color: var(--teal);
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--bg2);
+    text-align: center;
+  }
+  #contact .section-title { margin-bottom: 1rem; }
+  .contact-sub {
+    color: var(--muted); max-width: 480px;
+    margin: 0 auto 2.5rem; line-height: 1.75;
+  }
+  .contact-links {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem; color: var(--muted);
+    text-decoration: none;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 0.75rem 1.2rem; border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .contact-item:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem; color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .terminal { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 5%; }
+    nav { padding: 0 5%; }
+    #hero { padding: 0 5%; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">GK</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:Gurneetd004@gmail.com" class="btn btn-primary" style="padding:0.5rem 1.2rem;font-size:0.85rem;">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circle hbc1"></div>
+  <div class="hero-bg-circle hbc2"></div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <p class="hero-eyebrow">// IT & Cybersecurity Graduate — Adelaide, SA</p>
+      <h1 class="hero-name">Gurneet<br><span>Kaur</span></h1>
+      <p class="hero-role" id="typewriter"><span class="cursor"></span></p>
+      <p class="hero-desc">
+        Bachelor of IT graduate (Cybersecurity & Networking) from Adelaide University with hands-on experience in networking, cloud infrastructure, Linux systems, and security governance. Calm under pressure, client-focused, and ready to contribute from day one.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View my projects</a>
+        <a href="#contact" class="btn btn-ghost">Contact me</a>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <span class="terminal-title">gurneet@portfolio ~ </span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="t-prompt">$ </span><span class="t-cmd">cat profile.json</span></div>
+        <div class="t-line"><span class="t-out">{</span></div>
+        <div class="t-line">&nbsp;&nbsp;<span class="t-key">"name"</span><span class="t-out">:</span> <span class="t-str">"Gurneet Kaur"</span><span class="t-out">,</span></div>
+        <div class="t-line">&nbsp;&nbsp;<span class="t-key">"degree"</span><span class="t-out">:</span> <span class="t-str">"B.IT — Cybersecurity & Networking"</span><span class="t-out">,</span></div>
+        <div class="t-line">&nbsp;&nbsp;<span class="t-key">"graduated"</span><span class="t-out">:</span> <span class="t-str">"July 2026"</span><span class="t-out">,</span></div>
+        <div class="t-line">&nbsp;&nbsp;<span class="t-key">"location"</span><span class="t-out">:</span> <span class="t-str">"Adelaide, SA 🇦🇺"</span><span class="t-out">,</span></div>
+        <div class="t-line">&nbsp;&nbsp;<span class="t-key">"focus"</span><span class="t-out">: [</span></div>
+        <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"Cybersecurity"</span><span class="t-out">,</span></div>
+        <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"Systems Administration"</span><span class="t-out">,</span></div>
+        <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"Networking"</span><span class="t-out">,</span></div>
+        <div class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"GRC"</span></div>
+        <div class="t-line">&nbsp;&nbsp;<span class="t-out">],</span></div>
+        <div class="t-line">&nbsp;&nbsp;<span class="t-key">"status"</span><span class="t-out">:</span> <span class="t-val">OPEN_TO_OPPORTUNITIES</span></div>
+        <div class="t-line"><span class="t-out">}</span></div>
+        <div class="t-line" style="margin-top:0.5rem"><span class="t-prompt">$ </span><span class="t-cmd">_</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="section-label">// 01. about</p>
+    <h2 class="section-title">Who I <span>am</span></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm a Bachelor of Information Technology graduate from Adelaide University, majoring in Cybersecurity and Networking. My degree gave me a strong technical foundation across system administration, network infrastructure, cloud platforms, and security governance — but I'm also the kind of person who finds the human side of IT just as important as the technical side.
+      </p>
+      <p>
+        Over 2.5 years working in fast-paced retail environments, I've built the communication, composure, and follow-through that employers are actually looking for in IT graduates — someone who can talk to non-technical users, stay calm when things go wrong, and reliably see tasks through.
+      </p>
+      <p>
+        Outside of work and study, I'm a member of the Adelaide Cybersecurity Group, an Event Manager for the Adelaide University Cybersecurity Society, and a Women in STEM Careers Program participant. I'm actively pursuing a career in cybersecurity, systems administration, or IT support with a clear development pathway in mind.
+      </p>
+      <div class="roadmap">
+        <div class="roadmap-title">// Career Roadmap</div>
+        <div class="roadmap-steps">
+          <div class="roadmap-step"><div class="step-dot"></div>Graduate IT / Cybersecurity Role <span style="color:var(--teal);margin-left:0.5rem">← now</span></div>
+          <div class="roadmap-step"><div class="step-dot" style="background:var(--border)"></div>Security+ / CySA+ Certification</div>
+          <div class="roadmap-step"><div class="step-dot" style="background:var(--border)"></div>SOC Analyst / Systems Engineer</div>
+          <div class="roadmap-step"><div class="step-dot" style="background:var(--border)"></div>Cybersecurity Engineer / GRC Specialist</div>
+          <div class="roadmap-step"><div class="step-dot" style="background:var(--border)"></div>Senior Security Professional</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-desc">Years of IT study at Adelaide University</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">6</div>
+          <div class="stat-desc">Major academic projects completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2.5+</div>
+          <div class="stat-desc">Years customer-facing experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">20+</div>
+          <div class="stat-desc">Technical subjects studied</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <p class="section-label">// 02. skills</p>
+    <h2 class="section-title">Technical <span>Toolkit</span></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Networking</div>
+      <div class="tags">
+        <span class="tag">TCP/IP</span><span class="tag">DNS</span><span class="tag">DHCP</span>
+        <span class="tag">IPv4/IPv6</span><span class="tag">VLANs</span><span class="tag">VPN</span>
+        <span class="tag">EIGRP</span><span class="tag">OSPFv3</span><span class="tag">BGP</span>
+        <span class="tag">LAN/WAN</span><span class="tag">Wi-Fi</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🔐</div>
+      <div class="skill-name">Cybersecurity</div>
+      <div class="tags">
+        <span class="tag">SOC Concepts</span><span class="tag">Incident Response</span>
+        <span class="tag">Risk Assessment</span><span class="tag">ISO 27001</span>
+        <span class="tag">ISMS</span><span class="tag">MITRE ATT&CK</span>
+        <span class="tag">NIST CSF</span><span class="tag">Access Control</span>
+        <span class="tag">GRC</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🖥️</div>
+      <div class="skill-name">Systems Administration</div>
+      <div class="tags">
+        <span class="tag">Windows Server</span><span class="tag">Linux</span>
+        <span class="tag">Docker</span><span class="tag">Virtual Machines</span>
+        <span class="tag">System Hardening</span><span class="tag">User Management</span>
+        <span class="tag">Active Directory</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-name">Cloud Platforms</div>
+      <div class="tags">
+        <span class="tag">AWS VPC</span><span class="tag">EC2</span><span class="tag">RDS</span>
+        <span class="tag">S3</span><span class="tag">IAM</span><span class="tag">NAT Gateway</span>
+        <span class="tag">Security Groups</span><span class="tag">ALB</span>
+        <span class="tag">Azure (fundamentals)</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">Programming & Tools</div>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">SQL/MySQL</span>
+        <span class="tag">Java (fundamentals)</span><span class="tag">Git</span>
+        <span class="tag">Fortinet</span><span class="tag">Microsoft 365</span>
+        <span class="tag">TryHackMe</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Professional Skills</div>
+      <div class="tags">
+        <span class="tag">Technical Documentation</span><span class="tag">Agile</span>
+        <span class="tag">Stakeholder Communication</span><span class="tag">Troubleshooting</span>
+        <span class="tag">Customer Service</span><span class="tag">Team Collaboration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <p class="section-label">// 03. projects</p>
+    <h2 class="section-title">Academic <span>Projects</span></h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">📋</div>
+        <span class="project-badge">GRC / Security</span>
+      </div>
+      <div class="project-name">ISO 27001 ISMS Implementation</div>
+      <div class="project-desc">Collaborated in a multidisciplinary team to develop an ISO 27001-aligned Information Security Management System for an organisation pursuing certification.</div>
+      <ul class="project-outcomes">
+        <li>Business context analysis and ISMS scope definition</li>
+        <li>Asset identification and risk assessment methodology</li>
+        <li>Technical risk register and treatment plans</li>
+        <li>Annex A gap analysis with improvement recommendations</li>
+        <li>Internal audit planning and stakeholder presentation</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">ISO 27001</span><span class="tag">GRC</span><span class="tag">Risk Assessment</span><span class="tag">ISMS</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">🔒</div>
+        <span class="project-badge">Network Security</span>
+      </div>
+      <div class="project-name">Cybersecurity & Network Infrastructure</div>
+      <div class="project-desc">Reviewed and improved the security design of a simulated multi-site business network, applying Fortinet security technologies throughout.</div>
+      <ul class="project-outcomes">
+        <li>Identified infrastructure and security risks across a multi-site network</li>
+        <li>Developed firewall policies and web filtering configurations</li>
+        <li>Created network diagrams and implementation reports</li>
+        <li>Applied Fortinet concepts and cybersecurity best practices</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Fortinet</span><span class="tag">Firewall Policy</span><span class="tag">Network Diagrams</span><span class="tag">Security Design</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">🐧</div>
+        <span class="project-badge">Systems / Cloud</span>
+      </div>
+      <div class="project-name">Linux & Cloud Services Deployment</div>
+      <div class="project-desc">Installed and configured Linux-based services within Docker containers across virtual machine environments for simulated business operations.</div>
+      <ul class="project-outcomes">
+        <li>Docker containerisation and virtual machine deployment</li>
+        <li>System hardening and security-focused configuration</li>
+        <li>Troubleshot service connectivity and deployment issues</li>
+        <li>Agile delivery with full technical documentation</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">VMware</span><span class="tag">Agile</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">☁️</div>
+        <span class="project-badge">Cloud Infrastructure</span>
+      </div>
+      <div class="project-name">AWS Infrastructure Labs</div>
+      <div class="project-desc">Hands-on configuration of AWS cloud infrastructure, building practical cloud administration and access management skills applicable to enterprise environments.</div>
+      <ul class="project-outcomes">
+        <li>VPC design with subnets, routing, and NAT Gateway</li>
+        <li>EC2 instances and RDS database configuration</li>
+        <li>IAM roles, policies, and security group management</li>
+        <li>Application Load Balancer (ALB) setup</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">AWS</span><span class="tag">VPC</span><span class="tag">IAM</span><span class="tag">EC2</span><span class="tag">RDS</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">🌐</div>
+        <span class="project-badge">Networking</span>
+      </div>
+      <div class="project-name">CCNP Enterprise Networking</div>
+      <div class="project-desc">Advanced enterprise networking project covering routing protocols, switching, and IPv4/IPv6 troubleshooting across simulated multi-site environments.</div>
+      <ul class="project-outcomes">
+        <li>VLAN configuration and inter-VLAN routing</li>
+        <li>Routing protocols: RIP, EIGRP, OSPFv3, eBGP</li>
+        <li>IPv4/IPv6 dual-stack troubleshooting</li>
+        <li>EtherChannel and switch infrastructure management</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">CCNP</span><span class="tag">VLANs</span><span class="tag">OSPF</span><span class="tag">BGP</span><span class="tag">EIGRP</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">🐍</div>
+        <span class="project-badge">Python / Dev</span>
+      </div>
+      <div class="project-name">Character Management System</div>
+      <div class="project-desc">A command-line application built in Python using object-oriented programming principles, demonstrating software design and file handling capabilities.</div>
+      <ul class="project-outcomes">
+        <li>Python OOP design with classes and inheritance</li>
+        <li>File handling for persistent data storage</li>
+        <li>CLI interface with user input validation</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">OOP</span><span class="tag">CLI</span><span class="tag">File I/O</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <p class="section-label">// 04. experience</p>
+    <h2 class="section-title">Work & <span>Involvement</span></h2>
+  </div>
+  <div class="exp-container">
+
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Grocery Team Member</div>
+          <div class="exp-org">Foodland</div>
+        </div>
+        <div class="exp-dates">Oct 2023 – Present</div>
+      </div>
+      <ul class="exp-points">
+        <li>Resolved 50+ customer enquiries per shift, building trust through clear communication and a professional customer experience.</li>
+        <li>Operated and troubleshot RF scanning units and automated inventory management systems, maintaining accurate records in real time.</li>
+        <li>Managed competing priorities across grocery, dairy, and nightfill departments in a fast-paced, high-volume retail environment.</li>
+        <li>Collaborated within a team of 10–15 staff to consistently meet daily operational targets.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Front Crew Member</div>
+          <div class="exp-org">Hungry Jack's</div>
+        </div>
+        <div class="exp-dates">Sep 2023 – Nov 2024</div>
+      </div>
+      <ul class="exp-points">
+        <li>Processed 100+ transactions per shift at cashier and drive-thru, maintaining accuracy and composure during peak periods.</li>
+        <li>Coordinated front counter and drive-thru operations simultaneously, demonstrating strong multitasking and time management.</li>
+        <li>Communicated clearly with customers and team members to resolve service issues quickly and professionally.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Event Manager</div>
+          <div class="exp-org">Adelaide University Cybersecurity Society</div>
+        </div>
+        <div class="exp-dates">May 2026 – Present</div>
+      </div>
+      <ul class="exp-points">
+        <li>Recently appointed to the committee, contributing to event planning and coordination for a society dedicated to bridging academic cybersecurity theory with real-world practice.</li>
+        <li>Assisting with logistics, scheduling, and coordination to build an inclusive and supportive community for cybersecurity students.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Professional Development</div>
+          <div class="exp-org">Certifications & Community</div>
+        </div>
+      </div>
+      <ul class="exp-points">
+        <li>Women in STEM Careers Program — ongoing participant.</li>
+        <li>Member, Adelaide Cybersecurity Group.</li>
+        <li>TryHackMe — self-directed security labs, Webbed badge achieved.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">// 05. contact</p>
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+    <p class="contact-sub">I'm actively looking for graduate opportunities in cybersecurity, IT support, systems administration, and networking. Feel free to reach out — I'd love to chat.</p>
+    <div class="contact-links">
+      <a href="mailto:Gurneetd004@gmail.com" class="contact-item">
+        ✉️ Gurneetd004@gmail.com
+      </a>
+      <a href="tel:0452242397" class="contact-item">
+        📱 0452 242 397
+      </a>
+      <a href="https://www.linkedin.com/in/gurneet-kaur-487b9b286/" target="_blank" class="contact-item">
+        🔗 LinkedIn Profile
+      </a>
+      <span class="contact-item">
+        📍 Andrews Farm, Adelaide SA
+      </span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built for Gurneet Kaur &nbsp;·&nbsp; Adelaide, SA &nbsp;·&nbsp; 2026</p>
+</footer>
+
+<script>
+  // Typewriter
+  const roles = [
+    'Cybersecurity Graduate',
+    'Systems Administrator',
+    'SOC Analyst',
+    'Network Support Engineer',
+    'IT Support Technician',
+    'GRC Analyst',
+  ];
+  let ri = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typewriter');
+
+  function type() {
+    const role = roles[ri];
+    if (!deleting) {
+      ci++;
+      el.innerHTML = role.slice(0, ci) + '<span class="cursor"></span>';
+      if (ci === role.length) { deleting = true; setTimeout(type, 1800); return; }
+      setTimeout(type, 60);
+    } else {
+      ci--;
+      el.innerHTML = role.slice(0, ci) + '<span class="cursor"></span>';
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; setTimeout(type, 300); return; }
+      setTimeout(type, 35);
+    }
+  }
+  type();
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
